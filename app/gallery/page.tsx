@@ -351,7 +351,7 @@ export default function GalleryPage() {
             className="text-5xl sm:text-7xl md:text-8xl font-black tracking-tighter leading-[0.9] mb-6"
           >
             RIDE IN <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400 italic font-serif font-light">
+            <span className="block text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400 italic font-serif font-light pb-2 overflow-visible">
               FOCUS
             </span>
           </motion.h1>
@@ -375,11 +375,10 @@ export default function GalleryPage() {
               <button
                 key={f}
                 onClick={() => setActiveFilter(f)}
-                className={`px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider border transition-all duration-200 ${
-                  activeFilter === f
+                className={`px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider border transition-all duration-200 ${activeFilter === f
                     ? 'bg-white text-black border-white'
                     : 'bg-white/5 text-white/60 border-white/10 hover:border-white/30 hover:text-white'
-                }`}
+                  }`}
               >
                 {f}
               </button>
