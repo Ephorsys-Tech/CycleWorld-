@@ -4,46 +4,53 @@ import ScrollReveal from '@/components/shared/ScrollReveal';
 
 const brands = [
   {
-    name: 'Hero Cycles',
-    desc: "India's largest bicycle manufacturer, known for quality and reliability.",
-    color: '#E8320A',
-    icon: 'H',
-    founded: '1956',
+    name: 'GIANT',
+    desc: "World's largest bicycle manufacturer, known for cutting-edge technology and global performance.",
+    color: '#CC0000',
+    icon: 'GI',
+    founded: '1972',
   },
   {
-    name: 'Atlas Cycles',
-    desc: 'Heritage brand offering durable cycles for every age group.',
-    color: '#0066CC',
-    icon: 'A',
-    founded: '1951',
+    name: 'BERGAMONT',
+    desc: 'German precision engineering crafting premium bikes for road, trail, and urban riding.',
+    color: '#1A1A2E',
+    icon: 'BG',
+    founded: '1993',
   },
   {
-    name: 'Avon Cycles',
-    desc: 'Performance-focused cycles blending style with functionality.',
-    color: '#009933',
+    name: 'AVANTI',
+    desc: 'High-performance cycles built for speed, endurance, and elite competition.',
+    color: '#0055A4',
     icon: 'AV',
-    founded: '1945',
+    founded: '1986',
   },
   {
-    name: 'Firefox Bikes',
-    desc: 'Premium performance bikes for enthusiasts and professionals.',
+    name: 'FIREFOX',
+    desc: 'Premium performance bikes designed for enthusiasts and professional riders.',
     color: '#CC4400',
     icon: 'FF',
     founded: '2005',
   },
   {
-    name: 'Hercules',
-    desc: 'Robust cycles built for strength and long-distance rides.',
-    color: '#1A1A1A',
-    icon: 'HC',
-    founded: '1949',
+    name: 'TI',
+    desc: 'Titanium-crafted cycles delivering unmatched strength, lightness, and ride quality.',
+    color: '#4A4A4A',
+    icon: 'TI',
+    founded: '2000',
   },
   {
-    name: 'BSA Cycles',
-    desc: 'Classic British heritage brand with modern Indian craftsmanship.',
-    color: '#8B0000',
-    icon: 'BSA',
-    founded: '1940',
+    name: 'VAAN',
+    desc: 'Aerodynamic speed-focused bikes blending bold style with race-ready performance.',
+    color: '#005F73',
+    icon: 'VN',
+    founded: '2010',
+  },
+  {
+    name: 'HERO LECTRO',
+    desc: "India's leading electric bicycle brand powering the future of sustainable urban mobility.",
+    color: '#007A33',
+    icon: 'HL',
+    founded: '2016',
   },
 ];
 
@@ -64,7 +71,7 @@ export default function BrandsShowcase() {
           </ScrollReveal>
           <ScrollReveal type="reveal-right">
             <p className="text-white/50 text-base max-w-xs leading-relaxed">
-              Authorised distributor for India&apos;s most trusted cycle brands since 2005.
+              Authorised distributor for the world&apos;s most trusted cycle brands since 2005.
             </p>
           </ScrollReveal>
         </div>
