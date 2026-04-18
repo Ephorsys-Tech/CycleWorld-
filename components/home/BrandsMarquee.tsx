@@ -1,12 +1,11 @@
 const brands = [
-  { name: 'Hero Cycles', tagline: 'India\'s No.1' },
-  { name: 'Atlas Cycles', tagline: 'Strength & Style' },
-  { name: 'Avon Cycles', tagline: 'Built to Last' },
-  { name: 'Firefox Bikes', tagline: 'Performance Series' },
-  { name: 'Hercules', tagline: 'Power Rides' },
-  { name: 'BSA Cycles', tagline: 'Classic Heritage' },
-  { name: 'Kross', tagline: 'Premium MTB' },
-  { name: 'Leader Cycles', tagline: 'Urban Commute' },
+  { name: 'GIANT', tagline: 'World\'s Largest' },
+  { name: 'BERGAMONT', tagline: 'German Precision' },
+  { name: 'AVANTI', tagline: 'Premium Series' },
+  { name: 'FIREFOX', tagline: 'Performance Rides' },
+  { name: 'TI', tagline: 'Titanium Craft' },
+  { name: 'VAAN', tagline: 'Speed & Style' },
+  { name: 'HERO LECTRO', tagline: 'Electric Mobility' },
 ];
 
 export default function BrandsMarquee() {

@@ -78,11 +78,10 @@ export default function TestimonialsSection() {
             {visible.map((t, i) => (
               <div
                 key={t.name}
-                className={`bg-white rounded-2xl p-8 transition-all duration-500 ${
-                  i === 1
+                className={`bg-white rounded-2xl p-8 transition-all duration-500 ${i === 1
                     ? 'shadow-xl ring-2 ring-[#E8320A]/20 scale-105'
                     : 'shadow-sm opacity-60 scale-100'
-                }`}
+                  }`}
               >
                 <div className="flex gap-1 mb-4">
                   {Array.from({ length: t.rating }).map((_, j) => (
@@ -141,9 +140,8 @@ export default function TestimonialsSection() {
                 <button
                   key={i}
                   onClick={() => setActive(i)}
-                  className={`rounded-full transition-all duration-300 ${
-                    i === active ? 'w-6 h-2 bg-[#E8320A]' : 'w-2 h-2 bg-[#0D0D0D]/20 hover:bg-[#0D0D0D]/40'
-                  }`}
+                  className={`rounded-full transition-all duration-300 ${i === active ? 'w-6 h-2 bg-[#E8320A]' : 'w-2 h-2 bg-[#0D0D0D]/20 hover:bg-[#0D0D0D]/40'
+                    }`}
                 />
               ))}
             </div>

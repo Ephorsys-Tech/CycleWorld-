@@ -5,6 +5,7 @@ import FeaturedProducts from '@/components/home/FeaturedProducts';
 import BrandsShowcase from '@/components/home/BrandsShowcase';
 import TestimonialsSection from '@/components/home/TestimonialsSection';
 import CTASection from '@/components/home/CTASection';
+import MyCycle from '@/components/home/mycycle';
 
 export default function Home() {
   return (
@@ -13,8 +14,10 @@ export default function Home() {
       <BrandsMarquee />
       <StatsSection />
       <FeaturedProducts />
+      <MyCycle/>
       <BrandsShowcase />
       <TestimonialsSection />
+      
       <CTASection />
     </main>
   );
