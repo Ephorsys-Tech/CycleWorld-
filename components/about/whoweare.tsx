@@ -63,7 +63,7 @@ export default function WhoWeAre() {
               textTransform: 'uppercase'
             }}>
               CYCLE WORLD<br />
-              <span style={{ color: 'blue', fontStyle: 'italic', fontWeight: 300, fontFamily: 'Georgia, serif' }}>
+              <span style={{ color: '#E8320A', fontStyle: 'italic', fontWeight: 300, fontFamily: 'Georgia, serif' }}>
                 BHUBANESWAR
               </span>
             </h2>

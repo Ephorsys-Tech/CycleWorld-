@@ -1,6 +1,9 @@
+'use client';
+
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import ScrollReveal from '@/components/shared/ScrollReveal';
+import Magnetic from '@/components/shared/Magnetic';
 
 const categories = [
   {
@@ -35,58 +38,64 @@ const categories = [
 
 export default function FeaturedProducts() {
   return (
-    <section className="py-20 lg:py-28 bg-white">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+    <section className="py-16 sm:py-24 lg:py-32 bg-[#0D0D0D] overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 sm:gap-8 mb-12 sm:mb-20">
           <ScrollReveal type="reveal-left">
             <span className="inline-flex items-center gap-2 text-[#E8320A] text-xs font-bold tracking-widest uppercase mb-4">
               <span className="w-8 h-px bg-[#E8320A]" />
               Our Collection
             </span>
-            <h2 className="text-4xl lg:text-5xl font-black text-[#0D0D0D] leading-tight">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-white leading-[1.1] tracking-tight">
               Find Your<br />Perfect Ride
             </h2>
           </ScrollReveal>
+          
           <ScrollReveal type="reveal-right">
-            <Link
-              href="/products"
-              className="group inline-flex items-center gap-2 text-[#E8320A] font-bold text-sm hover:gap-3 transition-all duration-300"
-            >
-              View All Products
-              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-            </Link>
+            <Magnetic strength={0.3}>
+              <Link
+                href="/products"
+                className="group flex items-center gap-3 px-6 py-3 border border-white/20 text-white font-bold rounded-full hover:border-[#E8320A] bg-white/5 hover:bg-[#E8320A] bg-backdrop-blur-sm transition-all duration-300"
+              >
+                View All Collection
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+              </Link>
+            </Magnetic>
           </ScrollReveal>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {categories.map((cat, i) => (
-            <ScrollReveal key={cat.id} delay={i * 100}>
+            <ScrollReveal key={cat.id} delay={i * 100} type="reveal-up">
               <Link href={`/products?category=${cat.id}`} className="block group">
-                <div className="product-card rounded-2xl overflow-hidden bg-[#F5F5F0]">
-                  <div className="relative h-56 overflow-hidden">
-                    <img
-                      src={cat.image}
-                      alt={cat.label}
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-108"
-                      style={{ transition: 'transform 0.7s cubic-bezier(0.16, 1, 0.3, 1)' }}
-                    />
-                    <div className="overlay" />
-                    <div className="card-cta">
-                      <span className="px-5 py-2.5 bg-[#E8320A] text-white text-sm font-bold rounded-full">
-                        Explore
-                      </span>
-                    </div>
-                    <div className="absolute top-4 left-4">
-                      <span className="px-3 py-1 bg-[#0D0D0D]/70 backdrop-blur-sm text-white text-xs font-semibold rounded-full">
-                        {cat.count}
-                      </span>
-                    </div>
+                <div className="relative rounded-3xl overflow-hidden bg-[#1A1A1A] aspect-[4/5] shadow-xl border border-white/5 group-hover:border-white/20 transition-colors duration-500">
+                  <img
+                    src={cat.image}
+                    alt={cat.label}
+                    className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110 opacity-80 group-hover:opacity-100"
+                    style={{ transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)' }}
+                  />
+                  
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0D0D0D]/90 via-[#0D0D0D]/20 to-transparent transition-opacity duration-500" />
+                  
+                  <div className="absolute top-6 left-6">
+                    <span className="px-3 py-1 bg-[#1A1A1A]/80 backdrop-blur-md border border-white/10 text-white text-[10px] font-black uppercase tracking-wider rounded-full">
+                      {cat.count}
+                    </span>
                   </div>
-                  <div className="p-5">
-                    <h3 className="font-bold text-[#0D0D0D] text-base mb-1 group-hover:text-[#E8320A] transition-colors duration-300">
+
+                  <div className="absolute inset-0 flex flex-col justify-end p-8 translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                    <h3 className="text-white text-2xl font-black mb-2 opacity-90 group-hover:opacity-100 transition-opacity duration-500">
                       {cat.label}
                     </h3>
-                    <p className="text-gray-500 text-sm leading-relaxed">{cat.desc}</p>
+                    <p className="text-white/60 text-sm mb-6 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">
+                      {cat.desc}
+                    </p>
+                    <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-150">
+                      <span className="inline-flex items-center gap-2 text-[#E8320A] font-bold text-sm">
+                        Explore <ArrowRight className="w-4 h-4" />
+                      </span>
+                    </div>
                   </div>
                 </div>
               </Link>

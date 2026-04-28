@@ -47,22 +47,22 @@ function ProductsContent() {
   return (
     <main className="bg-[#030303] min-h-screen text-white overflow-hidden pb-20">
       {/* Varko Search & Header */}
-      <section className="relative pt-40 pb-20 overflow-hidden">
-        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/10 rounded-full blur-[140px] pointer-events-none opacity-40 mix-blend-screen" />
+      <section className="relative pt-28 sm:pt-40 pb-16 sm:pb-20 overflow-hidden">
+        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[#E8320A]/10 rounded-full blur-[140px] pointer-events-none opacity-40 mix-blend-screen" />
         
-        <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-12 mb-16">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 sm:gap-12 mb-10 sm:mb-16">
             <div className="max-w-3xl">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 mb-8 backdrop-blur-xl"
               >
-                <Zap className="w-3 h-3 text-varko-lavender fill-varko-lavender" />
-                <span className="text-[10px] font-bold tracking-[0.2em] uppercase text-varko-lavender">Tech Catalogue</span>
+                <Zap className="w-3 h-3 text-[#E8320A] fill-[#E8320A]" />
+                <span className="text-[10px] font-bold tracking-[0.2em] uppercase text-[#E8320A]">Tech Catalogue</span>
               </motion.div>
               
-              <h1 className="text-5xl md:text-8xl font-black tracking-tighter leading-[0.9] animate-blur-clear">
+              <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-black tracking-tighter leading-[0.9] animate-blur-clear">
                 DISCOVER THE <br/> <span className="text-primary italic font-serif font-light">SPECTRUM</span>
               </h1>
             </div>
@@ -74,7 +74,7 @@ function ProductsContent() {
                  placeholder="Search identifiers..."
                  value={search}
                  onChange={(e) => setSearch(e.target.value)}
-                 className="w-full pl-14 pr-12 py-5 bg-white/5 border border-white/10 rounded-2xl text-white text-sm focus:outline-none focus:border-varko-lavender focus:bg-white/[0.08] transition-all font-medium"
+                 className="w-full pl-14 pr-12 py-5 bg-white/5 border border-white/10 rounded-2xl text-white text-sm focus:outline-none focus:border-[#E8320A] focus:bg-white/[0.08] transition-all font-medium"
                />
                {search && (
                  <button onClick={() => setSearch('')} className="absolute right-6 top-1/2 -translate-y-1/2">
@@ -85,7 +85,7 @@ function ProductsContent() {
           </div>
 
           {/* Bento Filter Matrix */}
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 sm:gap-4">
              {categories.map((cat, i) => (
                 <motion.button
                   key={cat.id}
@@ -93,9 +93,9 @@ function ProductsContent() {
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ delay: i * 0.05 }}
                   onClick={() => setCategory(cat.id)}
-                  className={`p-6 rounded-2xl border transition-all text-left group flex flex-col justify-between h-32 ${category === cat.id ? 'bg-primary border-primary text-background' : 'bg-white/5 border-white/10 hover:border-varko-lavender/40 text-white'}`}
+                  className={`p-6 rounded-2xl border transition-all text-left group flex flex-col justify-between h-32 ${category === cat.id ? 'bg-[#E8320A] border-[#E8320A] text-white' : 'bg-white/5 border-white/10 hover:border-[#E8320A]/40 text-white'}`}
                 >
-                   <cat.icon className={`w-5 h-5 ${category === cat.id ? 'text-background' : 'text-varko-lavender opacity-40 group-hover:opacity-100'}`} />
+                   <cat.icon className={`w-5 h-5 ${category === cat.id ? 'text-background' : 'text-[#E8320A] opacity-40 group-hover:opacity-100'}`} />
                    <span className="text-[10px] font-black tracking-widest leading-none">{cat.label}</span>
                 </motion.button>
              ))}
@@ -104,7 +104,7 @@ function ProductsContent() {
       </section>
 
       {/* Product Matrix */}
-      <section className="py-20 px-6 lg:px-12 min-h-[60vh]">
+      <section className="py-12 sm:py-20 px-4 sm:px-6 lg:px-12 min-h-[60vh]">
         <div className="max-w-7xl mx-auto">
           <AnimatePresence mode="popLayout">
             {filtered.length === 0 ? (
@@ -120,7 +120,7 @@ function ProductsContent() {
                 <p className="text-white/30 font-medium mb-10">Refine your search parameters or reset the matrix.</p>
                 <button 
                   onClick={() => { setSearch(''); setCategory('all'); }} 
-                  className="px-8 py-3 bg-white text-background text-[10px] font-black tracking-widest uppercase rounded-full hover:bg-primary transition-colors"
+                  className="px-8 py-3 bg-white text-[#0D0D0D] text-[10px] font-black tracking-widest uppercase rounded-full hover:bg-[#E8320A] hover:text-white transition-colors"
                 >
                   RESET FILTERS
                 </button>
@@ -160,7 +160,7 @@ function ProductsContent() {
                       </div>
                       
                       <div className="px-4 pb-4 flex flex-col flex-grow">
-                        <span className="text-varko-lavender text-[10px] font-black tracking-widest uppercase mb-3 block opacity-60">{product.brand}</span>
+                        <span className="text-[#E8320A] text-[10px] font-black tracking-widest uppercase mb-3 block opacity-60">{product.brand}</span>
                         <h3 className="text-3xl font-black tracking-tight mb-6 group-hover:text-primary transition-colors">{product.name}</h3>
                         
                         <div className="flex flex-wrap gap-2 mb-10">
@@ -171,7 +171,7 @@ function ProductsContent() {
 
                         <button
                           onClick={() => handleEnquiry(product.name)}
-                          className="w-full py-4 mt-auto rounded-2xl bg-white text-background hover:bg-primary font-black text-[10px] tracking-widest uppercase flex items-center justify-center gap-3 transition-colors group/btn"
+                          className="w-full py-4 mt-auto rounded-2xl bg-white text-[#0D0D0D] hover:bg-[#E8320A] hover:text-white font-black text-[10px] tracking-widest uppercase flex items-center justify-center gap-3 transition-colors group/btn"
                         >
                            <MessageSquare className="w-4 h-4" />
                            INITIATE INQUIRY
@@ -195,7 +195,7 @@ function ProductsContent() {
            <p className="text-white/40 text-lg font-medium mb-12">Looking for a specific model or bulk acquisition? <br/> Connect with our global sourcing unit.</p>
            <a
              href="https://wa.me/919876543210"
-             className="inline-flex items-center gap-4 px-12 py-5 bg-white/5 border border-white/10 text-white font-black text-[10px] tracking-widest uppercase rounded-full hover:border-primary/50 transition-all group"
+             className="inline-flex items-center gap-4 px-12 py-5 bg-white/5 border border-white/10 text-white font-black text-[10px] tracking-widest uppercase rounded-full hover:border-[#E8320A]/50 transition-all group"
            >
              ENGAGE SPECIALIST
              <ArrowUpRight className="w-4 h-4 opacity-40 group-hover:opacity-100 transition-opacity" />
@@ -210,7 +210,7 @@ export default function ProductsPage() {
   return (
     <Suspense fallback={
        <div className="min-h-screen bg-[#030303] flex items-center justify-center">
-          <div className="w-10 h-10 border-2 border-white/5 border-t-primary rounded-full animate-spin" />
+          <div className="w-10 h-10 border-2 border-white/5 border-t-[#E8320A] rounded-full animate-spin" />
        </div>
     }>
       <ProductsContent />

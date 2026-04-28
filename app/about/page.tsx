@@ -33,7 +33,7 @@ export default function AboutPage() {
     <section className="relative min-h-screen sm:min-h-[85vh] flex items-center justify-center pt-28 sm:pt-32 pb-16 sm:pb-20 overflow-hidden">
         
         {/* Glow */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[200px] sm:w-[450px] lg:w-[600px] h-[200px] sm:h-[450px] lg:h-[600px] bg-primary/20 rounded-full blur-[100px] pointer-events-none opacity-40 mix-blend-screen" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[200px] sm:w-[450px] lg:w-[600px] h-[200px] sm:h-[450px] lg:h-[600px] bg-[#E8320A]/15 rounded-full blur-[100px] pointer-events-none opacity-40 mix-blend-screen" />
 
         <div className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-6 text-center">
           
@@ -44,8 +44,8 @@ export default function AboutPage() {
             transition={{ duration: 0.8 }}
             className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 rounded-full bg-white/5 border border-white/10 mb-6 sm:mb-8 backdrop-blur-xl"
           >
-            <Zap className="w-3 h-3 text-varko-lavender fill-varko-lavender flex-shrink-0" />
-            <span className="text-[9px] sm:text-[10px] font-bold tracking-[0.15em] sm:tracking-[0.2em] uppercase text-varko-lavender whitespace-nowrap">
+            <Zap className="w-3 h-3 text-[#E8320A] fill-[#E8320A] flex-shrink-0" />
+            <span className="text-[9px] sm:text-[10px] font-bold tracking-[0.15em] sm:tracking-[0.2em] uppercase text-[#E8320A] whitespace-nowrap">
               Legacy Reimagined
             </span>
           </motion.div>
@@ -104,9 +104,9 @@ export default function AboutPage() {
               className="md:col-span-8 bg-white/5 border border-white/10 rounded-[2rem] sm:rounded-[2.5rem] p-7 sm:p-10 relative overflow-hidden group"
             >
               <div className="absolute top-0 right-0 p-6 sm:p-10">
-                <Cpu className="w-12 sm:w-20 h-12 sm:h-20 text-white/5 group-hover:text-primary/20 transition-colors duration-500" />
+                <Cpu className="w-12 sm:w-20 h-12 sm:h-20 text-white/5 group-hover:text-[#E8320A]/20 transition-colors duration-500" />
               </div>
-              <span className="text-primary text-xs font-bold tracking-widest uppercase mb-4 block">01 / CORE MISSION</span>
+              <span className="text-[#E8320A] text-xs font-bold tracking-widest uppercase mb-4 block">01 / CORE MISSION</span>
               <h3 className="text-2xl sm:text-3xl md:text-5xl font-black tracking-tight text-white mb-4 sm:mb-6">
                 REDEFINING THE <br /> LOCAL STANDARD
               </h3>
@@ -151,9 +151,9 @@ export default function AboutPage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.2 }}
-              className="md:col-span-4 bg-white/5 border border-white/10 rounded-[2rem] sm:rounded-[2.5rem] p-7 sm:p-10 group hover:border-varko-lavender/30 transition-all duration-500"
+              className="md:col-span-4 bg-white/5 border border-white/10 rounded-[2rem] sm:rounded-[2.5rem] p-7 sm:p-10 group hover:border-[#E8320A]/30 transition-all duration-500"
             >
-              <div className="text-varko-lavender text-5xl sm:text-6xl font-black tracking-tighter italic mb-6 sm:mb-8 opacity-20 group-hover:opacity-100 transition-opacity">02</div>
+              <div className="text-[#E8320A] text-5xl sm:text-6xl font-black tracking-tighter italic mb-6 sm:mb-8 opacity-20 group-hover:opacity-100 transition-opacity">02</div>
               <h4 className="text-xl sm:text-2xl font-black text-white mb-3 sm:mb-4 uppercase">Human Mastery</h4>
               <p className="text-white/40 text-sm font-medium">Engineers trained directly by the manufacturers to ensure perfect calibration of every high-end bike.</p>
             </motion.div>
@@ -194,11 +194,11 @@ export default function AboutPage() {
 
       {/* Values Grid */}
       <section className="py-16 sm:py-24 px-4 sm:px-6 lg:px-12 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-[200px] sm:w-[400px] h-[200px] sm:h-[400px] bg-varko-lavender/5 rounded-full blur-[100px] pointer-events-none" />
+        <div className="absolute top-0 right-0 w-[200px] sm:w-[400px] h-[200px] sm:h-[400px] bg-[#E8320A]/5 rounded-full blur-[100px] pointer-events-none" />
 
         <div className="max-w-7xl mx-auto">
           <div className="mb-10 sm:mb-16">
-            <span className="text-varko-lavender text-xs font-bold tracking-[0.3em] uppercase mb-4 block">Values Matrix</span>
+            <span className="text-[#E8320A] text-xs font-bold tracking-[0.3em] uppercase mb-4 block">Values Matrix</span>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-white uppercase tracking-tight">
               The Foundation of <br /> our{' '}
               <span className="text-primary italic font-serif font-light">Identity</span>
@@ -215,7 +215,7 @@ export default function AboutPage() {
                 transition={{ delay: i * 0.1 }}
                 className="p-7 sm:p-10 rounded-[1.5rem] sm:rounded-[2rem] bg-white/[0.03] border border-white/5 magnetic-hover group"
               >
-                <div className="w-12 h-12 rounded-2xl bg-white/5 flex items-center justify-center mb-6 sm:mb-8 border border-white/10 group-hover:bg-primary group-hover:text-background transition-all duration-500">
+                <div className="w-12 h-12 rounded-2xl bg-white/5 flex items-center justify-center mb-6 sm:mb-8 border border-white/10 group-hover:bg-[#E8320A] group-hover:text-white transition-all duration-500">
                   <v.icon className="w-6 h-6" />
                 </div>
                 <h4 className="text-lg sm:text-xl font-black text-white uppercase mb-3 sm:mb-4 tracking-tight">{v.title}</h4>
@@ -250,11 +250,11 @@ export default function AboutPage() {
             <div className="space-y-8 sm:space-y-12">
               {milestones.map((m) => (
                 <div key={m.id} className="flex gap-6 sm:gap-8 group">
-                  <div className="text-white/20 font-black text-xl sm:text-2xl tracking-tighter group-hover:text-primary transition-colors shrink-0">
+                  <div className="text-white/20 font-black text-xl sm:text-2xl tracking-tighter group-hover:text-[#E8320A] transition-colors shrink-0">
                     {m.id}
                   </div>
                   <div>
-                    <h4 className="text-varko-lavender text-xs sm:text-sm font-bold tracking-[0.2em] mb-1 sm:mb-2 uppercase">
+                    <h4 className="text-[#E8320A] text-xs sm:text-sm font-bold tracking-[0.2em] mb-1 sm:mb-2 uppercase">
                       {m.year} • {m.title}
                     </h4>
                     <p className="text-white/40 text-sm sm:text-base font-medium">{m.desc}</p>

@@ -4,6 +4,9 @@ import { Inter, Playfair_Display } from 'next/font/google';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import WhatsAppButton from '@/components/WhatsAppButton';
+import SmoothScroll from '@/components/shared/SmoothScroll';
+import CustomCursor from '@/components/shared/CustomCursor';
+import ScrollProgress from '@/components/shared/ScrollProgress';
 
 
 const inter = Inter({
@@ -19,11 +22,11 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: 'CycleElite - Trusted Cycle Distributor in Odisha',
-  description: 'CycleElite is Odisha\'s most trusted authorised distributor of premium cycle brands including Hero, Atlas, Avon, Firefox and more. Kids cycles, MTB, Gear cycles, Electric cycles.',
+  title: 'CycleWorld - Trusted Cycle Distributor in Odisha',
+  description: 'CycleWorld is Odisha\'s most trusted authorised distributor of premium cycle brands including Hero, Atlas, Avon, Firefox and more. Kids cycles, MTB, Gear cycles, Electric cycles.',
   keywords: 'cycles, bicycles, Hero cycles, Atlas, Avon, Firefox, MTB, mountain bike, kids cycles, electric cycles, Odisha, Bhubaneswar, distributor',
   openGraph: {
-    title: 'CycleElite - Trusted Cycle Distributor in Odisha',
+    title: 'CycleWorld - Trusted Cycle Distributor in Odisha',
     description: 'Odisha\'s most trusted authorised distributor of premium cycle brands since 2005.',
     images: [{ url: 'https://images.pexels.com/photos/100582/pexels-photo-100582.jpeg' }],
   },
@@ -33,10 +36,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className="dark">
       <body className={`${inter.variable} ${playfair.variable} font-sans bg-background text-foreground bg-dot-pattern`}>
-        <Navbar />
-        {children}
-        <Footer />
-        <WhatsAppButton />
+        <SmoothScroll>
+          <CustomCursor />
+          <Navbar />
+          {children}
+          <Footer />
+          <WhatsAppButton />
+          <ScrollProgress />
+        </SmoothScroll>
       </body>
     </html>
   );

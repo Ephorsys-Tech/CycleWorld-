@@ -330,7 +330,7 @@ export default function GalleryPage() {
     >
       {/* ── Header ── */}
       <section className="relative pt-36 pb-16 px-4 sm:px-6 lg:px-12 overflow-hidden">
-        <div className="absolute top-0 left-1/3 w-96 h-96 bg-purple-500/10 rounded-full blur-[120px] pointer-events-none" />
+        <div className="absolute top-0 left-1/3 w-96 h-96 bg-[#E8320A]/10 rounded-full blur-[120px] pointer-events-none" />
 
         <div className="relative z-10 max-w-7xl mx-auto">
           {/* Badge */}
@@ -339,8 +339,8 @@ export default function GalleryPage() {
             animate={{ opacity: 1, y: 0 }}
             className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 mb-8"
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-purple-400 animate-pulse" />
-            <span className="text-[10px] font-bold tracking-[0.2em] uppercase text-purple-300">Media Gallery</span>
+            <span className="w-1.5 h-1.5 rounded-full bg-[#E8320A] animate-pulse" />
+            <span className="text-[10px] font-bold tracking-[0.2em] uppercase text-[#E8320A]">Media Gallery</span>
           </motion.div>
 
           {/* Title */}
@@ -351,7 +351,7 @@ export default function GalleryPage() {
             className="text-5xl sm:text-7xl md:text-8xl font-black tracking-tighter leading-[0.9] mb-6"
           >
             RIDE IN <br />
-            <span className="block text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400 italic font-serif font-light pb-2 overflow-visible">
+            <span className="block text-[#E8320A] italic font-serif font-light pb-2 overflow-visible">
               FOCUS
             </span>
           </motion.h1>
@@ -417,7 +417,7 @@ export default function GalleryPage() {
                 <p className="text-white/30 text-lg font-medium">No items in this category.</p>
                 <button
                   onClick={() => setActiveFilter('ALL')}
-                  className="mt-6 px-6 py-2.5 bg-white text-black text-xs font-bold uppercase tracking-widest rounded-full hover:bg-purple-300 transition-colors"
+                  className="mt-6 px-6 py-2.5 bg-white text-black text-xs font-bold uppercase tracking-widest rounded-full hover:bg-[#E8320A] hover:text-white transition-colors"
                 >
                   Show All
                 </button>

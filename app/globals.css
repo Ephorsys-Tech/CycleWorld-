@@ -10,7 +10,7 @@
     --card-foreground: 0 0% 7%;
     --popover: 0 0% 100%;
     --popover-foreground: 0 0% 7%;
-    --primary: 217 91% 60%;
+    --primary: 6 93% 47%;
     --primary-foreground: 0 0% 100%;
     --secondary: 0 0% 96%;
     --secondary-foreground: 0 0% 9%;
@@ -22,7 +22,7 @@
     --destructive-foreground: 0 0% 98%;
     --border: 0 0% 90%;
     --input: 0 0% 90%;
-    --ring: 217 91% 60%;
+    --ring: 6 93% 47%;
     --radius: 2rem;
   }
   .dark {
@@ -32,7 +32,7 @@
     --card-foreground: 0 0% 98%;
     --popover: 0 0% 7%;
     --popover-foreground: 0 0% 98%;
-    --primary: 217 91% 60%;
+    --primary: 6 93% 47%;
     --primary-foreground: 0 0% 100%;
     --secondary: 0 0% 15%;
     --secondary-foreground: 0 0% 98%;
@@ -44,7 +44,7 @@
     --destructive-foreground: 0 0% 98%;
     --border: 0 0% 12%;
     --input: 0 0% 12%;
-    --ring: 217 91% 60%;
+    --ring: 6 93% 47%;
   }
 }
 
@@ -309,23 +309,23 @@
   bottom: 16px;
 }
 
-/* ===================== VARKO THEME ADDITIONS ===================== */
+/* ===================== BRAND THEME — #E8320A / BLACK / WHITE ===================== */
 
 :root {
-  --varko-lavender: 261 80% 80%; /* #C0A1F5 */
-  --varko-dark: 0 0% 1%; /* #030303 */
+  --brand-red: 6 93% 47%; /* #E8320A */
+  --brand-dark: 0 0% 1%; /* #030303 */
 }
 
 .text-varko-lavender {
-  color: hsl(var(--varko-lavender));
+  color: #E8320A;
 }
 
 .bg-varko-lavender {
-  background-color: hsl(var(--varko-lavender));
+  background-color: #E8320A;
 }
 
 .border-varko-lavender {
-  border-color: hsl(var(--varko-lavender));
+  border-color: #E8320A;
 }
 
 @keyframes blurClear {
@@ -356,14 +356,19 @@
   transform: scale(1.02) translateY(-4px);
 }
 
-.glow-purple {
-  box-shadow: 0 0 40px -10px rgba(192, 161, 245, 0.15);
+.glow-red {
+  box-shadow: 0 0 40px -10px rgba(232, 50, 10, 0.2);
 }
 
 /* Responsive Headings */
 @media (max-width: 768px) {
-  h1 { font-size: clamp(3.5rem, 12vw, 5rem) !important; line-height: 0.9 !important; }
-  h2 { font-size: clamp(2.5rem, 10vw, 4rem) !important; line-height: 0.9 !important; }
+  h1 { font-size: clamp(2.5rem, 10vw, 4rem) !important; line-height: 0.92 !important; }
+  h2 { font-size: clamp(2rem, 8vw, 3.5rem) !important; line-height: 0.92 !important; }
+}
+
+@media (max-width: 480px) {
+  h1 { font-size: clamp(2rem, 9vw, 3rem) !important; line-height: 0.95 !important; }
+  h2 { font-size: clamp(1.75rem, 7vw, 2.5rem) !important; line-height: 0.95 !important; }
 }
 
 ::-webkit-scrollbar { width: 4px; }
