@@ -1,3 +1,7 @@
+'use client';
+
+import { motion } from 'framer-motion';
+
 const brands = [
   { name: 'GIANT', tagline: 'World\'s Largest' },
   { name: 'BERGAMONT', tagline: 'German Precision' },
@@ -12,19 +16,25 @@ export default function BrandsMarquee() {
   const doubled = [...brands, ...brands];
 
   return (
-    <section className="py-6 bg-[#0D0D0D] border-y border-white/5 overflow-hidden">
-      <div className="marquee-wrap">
-        <div className="marquee-track">
-          {doubled.map((brand, i) => (
-            <div key={i} className="flex items-center gap-3 px-10 text-white/80 shrink-0">
-              <span className="text-[#E8320A] text-lg font-black tracking-tight">{brand.name}</span>
-              <span className="text-white/20 text-sm">—</span>
-              <span className="text-white/40 text-sm font-medium">{brand.tagline}</span>
-              <span className="ml-6 w-1.5 h-1.5 rounded-full bg-[#E8320A]/40" />
-            </div>
-          ))}
-        </div>
-      </div>
+    <section className="py-8 bg-[#0D0D0D] border-y border-white/5 overflow-hidden">
+      <motion.div 
+        className="flex whitespace-nowrap"
+        animate={{ x: [0, -1920] }}
+        transition={{
+          duration: 30,
+          repeat: Infinity,
+          ease: "linear"
+        }}
+      >
+        {doubled.map((brand, i) => (
+          <div key={i} className="flex items-center gap-4 px-12 text-white/80 shrink-0">
+            <span className="text-[#E8320A] text-xl font-black tracking-tighter uppercase italic">{brand.name}</span>
+            <span className="text-white/10 text-lg">/</span>
+            <span className="text-white/30 text-sm font-medium tracking-wide uppercase">{brand.tagline}</span>
+            <div className="ml-10 w-2 h-2 rounded-full bg-[#E8320A]/30 border border-[#E8320A]/10 shadow-[0_0_10px_rgba(232,50,10,0.2)]" />
+          </div>
+        ))}
+      </motion.div>
     </section>
   );
 }

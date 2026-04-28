@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { motion, useInView } from 'framer-motion';
+import { useInView } from 'framer-motion';
+import ScrollReveal from '@/components/shared/ScrollReveal';
 
 const stats = [
   { value: 9, suffix: '+', label: 'Years of Experience', desc: 'Serving Odisha since 2017' },
@@ -36,68 +37,47 @@ function AnimatedCounter({ target, suffix }: { target: number; suffix: string })
   }, [isInView, target]);
 
   return (
-    <span ref={ref} className="text-5xl lg:text-6xl font-black text-[#0D0D0D]">
-      {count}{suffix}
+    <span ref={ref} className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-white tracking-tighter">
+      {count}<span className="text-[#E8320A]">{suffix}</span>
     </span>
   );
 }
 
-const containerVariants = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.1 } },
-};
-
-const cardVariants = {
-  hidden: { opacity: 0, y: 40, scale: 0.95 },
-  visible: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.65, ease: [0.16, 1, 0.3, 1] } },
-};
-
 export default function StatsSection() {
-  const gridRef = useRef<HTMLDivElement>(null);
-  const isInView = useInView(gridRef, { once: true, margin: '0px 0px -60px 0px' });
-
   return (
-    <section className="py-20 lg:py-28 bg-[#F5F5F0]">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <motion.div
-          className="text-center mb-14"
-          initial={{ opacity: 0, y: 36 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '0px 0px -60px 0px' }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-        >
+    <section className="py-16 sm:py-24 lg:py-32 bg-[#0D0D0D] overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <ScrollReveal className="text-center mb-12 sm:mb-20">
           <span className="inline-flex items-center gap-2 text-[#E8320A] text-xs font-bold tracking-widest uppercase mb-4">
             <span className="w-8 h-px bg-[#E8320A]" />
             By The Numbers
             <span className="w-8 h-px bg-[#E8320A]" />
           </span>
-          <h2 className="text-4xl lg:text-5xl font-black text-[#0D0D0D] leading-tight">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-white leading-[1.1] tracking-tight">
             Odisha&apos;s Most Trusted<br />Cycle Distributor
           </h2>
-        </motion.div>
+        </ScrollReveal>
 
-        <motion.div
-          ref={gridRef}
-          className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8"
-          variants={containerVariants}
-          initial="hidden"
-          animate={isInView ? 'visible' : 'hidden'}
-        >
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           {stats.map((stat, i) => (
-            <motion.div
+            <ScrollReveal
               key={i}
-              variants={cardVariants}
-              className="text-center"
-              whileHover={{ y: -8, boxShadow: '0 24px 60px rgba(0,0,0,0.12)', transition: { type: 'spring', stiffness: 300, damping: 20 } }}
+              type="reveal-up"
+              delay={i * 100}
+              className="h-full"
             >
-              <div className="bg-white rounded-2xl p-8 shadow-sm h-full">
+              <div className="group relative bg-[#1A1A1A] rounded-[1.5rem] sm:rounded-[2rem] p-6 sm:p-10 h-full transition-all duration-500 hover:shadow-2xl hover:shadow-[#E8320A]/5 hover:-translate-y-2 border border-white/5 hover:border-white/10 flex flex-col justify-center">
                 <AnimatedCounter target={stat.value} suffix={stat.suffix} />
-                <div className="mt-2 text-base font-bold text-[#0D0D0D]">{stat.label}</div>
-                <div className="mt-1 text-sm text-gray-400">{stat.desc}</div>
+                <div className="mt-4 text-lg font-black text-white uppercase tracking-tight">{stat.label}</div>
+                <div className="mt-1 text-sm text-white/50 font-medium">{stat.desc}</div>
+                
+                <div className="absolute top-6 right-6 w-12 h-12 bg-white/5 rounded-full scale-0 group-hover:scale-100 transition-transform duration-500 flex items-center justify-center">
+                  <div className="w-2 h-2 bg-[#E8320A] rounded-full" />
+                </div>
               </div>
-            </motion.div>
+            </ScrollReveal>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

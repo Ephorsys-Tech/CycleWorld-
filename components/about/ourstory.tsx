@@ -91,7 +91,7 @@ export default function OurStory() {
               textTransform: 'uppercase'
             }}>
               OUR<br />
-              <span style={{ color: 'blue', fontStyle: 'italic', fontWeight: 300, fontFamily: 'Georgia, serif' }}>
+              <span style={{ color: '#E8320A', fontStyle: 'italic', fontWeight: 300, fontFamily: 'Georgia, serif' }}>
                 STORY
               </span>
             </h2>

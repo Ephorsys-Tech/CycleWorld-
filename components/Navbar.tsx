@@ -40,8 +40,8 @@ export default function Navbar() {
             : 'bg-transparent'
           }`}
       >
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="flex items-center justify-between h-18 py-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between h-16 sm:h-18 py-3 sm:py-4">
             <Link href="/" className="flex items-center gap-3 group">
               <div className="w-10 h-10 bg-[#E8320A] rounded-xl flex items-center justify-center transition-transform group-hover:scale-110 duration-300">
                 <Bike className="w-5 h-5 text-white" />
@@ -116,7 +116,7 @@ export default function Navbar() {
             <Link
               key={link.href}
               href={link.href}
-              className={`text-4xl font-bold text-white hover:text-[#E8320A] transition-all duration-300 ${menuOpen ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+              className={`text-3xl sm:text-4xl font-bold text-white hover:text-[#E8320A] transition-all duration-300 ${menuOpen ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
                 }`}
               style={{ transitionDelay: `${i * 80}ms` }}
             >

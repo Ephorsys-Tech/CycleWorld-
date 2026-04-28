@@ -88,7 +88,7 @@ export default function OurPhilosophy() {
             }}>
               WE BELIEVE<br />
               <span style={{
-                color: 'blue',
+                color: '#E8320A',
                 fontStyle: 'italic',
                 fontWeight: 300,
                 fontFamily: 'Georgia, serif',
