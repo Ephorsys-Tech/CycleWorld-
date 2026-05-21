@@ -44,7 +44,7 @@ export default function CTASection() {
           <div className="flex flex-col sm:flex-row justify-center gap-6">
             <Magnetic strength={0.4}>
               <a
-                href="https://wa.me/919876543210?text=Hello!%20I%20want%20to%20enquire%20about%20your%20cycles."
+                href="https://wa.me/917846912697?text=Hello!%20I%20want%20to%20enquire%20about%20your%20cycles."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group flex items-center justify-center gap-3 px-8 sm:px-10 py-4 sm:py-5 bg-white text-[#E8320A] font-black tracking-wide rounded-full hover:bg-[#0D0D0D] hover:text-white transition-all duration-300 shadow-2xl shadow-black/10 w-full sm:w-auto"

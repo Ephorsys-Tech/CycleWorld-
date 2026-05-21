@@ -127,7 +127,7 @@ export default function HeroSection() {
             
             <Magnetic strength={0.3}>
               <a
-                href="https://wa.me/919876543210"
+                href="https://wa.me/917846912697"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-center gap-3 px-6 sm:px-8 py-3.5 sm:py-4 border-2 border-white/20 text-white font-bold rounded-full hover:border-white/40 hover:bg-white/5 transition-all duration-300 w-full sm:w-auto"
