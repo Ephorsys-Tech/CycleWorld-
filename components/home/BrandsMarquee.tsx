@@ -7,7 +7,7 @@ const brands = [
   { name: 'BERGAMONT', tagline: 'German Precision' },
   { name: 'AVANTI', tagline: 'Premium Series' },
   { name: 'FIREFOX', tagline: 'Performance Rides' },
-  { name: 'TI', tagline: 'Titanium Craft' },
+  { name: 'TI', tagline: 'Performance Refined' },
   { name: 'VAAN', tagline: 'Speed & Style' },
   { name: 'HERO LECTRO', tagline: 'Electric Mobility' },
 ];
