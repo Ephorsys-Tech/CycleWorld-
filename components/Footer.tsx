@@ -74,9 +74,9 @@ export default function Footer() {
             <h4 className="text-sm font-bold tracking-widest uppercase text-white/40 mb-5">Contact Us</h4>
             <ul className="space-y-4">
               <li>
-                <a href="tel:+919876543210" className="flex items-start gap-3 text-white/60 hover:text-white transition-colors text-sm group">
+                <a href="tel:+917846912697" className="flex items-start gap-3 text-white/60 hover:text-white transition-colors text-sm group">
                   <Phone className="w-4 h-4 mt-0.5 text-[#E8320A] shrink-0" />
-                  +91 98765 43210
+                  +91 78469 12697
                 </a>
               </li>
               <li>
@@ -93,7 +93,7 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href="https://wa.me/919876543210"
+                  href="https://wa.me/917846912697"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 mt-2 px-5 py-2.5 bg-[#25D366] text-white text-sm font-semibold rounded-full hover:bg-[#20BA5A] transition-colors duration-300"

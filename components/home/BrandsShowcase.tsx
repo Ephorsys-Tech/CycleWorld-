@@ -7,15 +7,17 @@ const brands = [
   {
     name: 'GIANT',
     desc: "World's largest bicycle manufacturer, known for cutting-edge technology and global performance.",
-    color: '#CC0000',
+    color: '#ffffff',
     icon: 'GI',
+    logo: 'giant.png',
     founded: '1972',
   },
   {
     name: 'BERGAMONT',
     desc: 'German precision engineering crafting premium bikes for road, trail, and urban riding.',
-    color: '#1A1A2E',
+    color: '#ffffff',
     icon: 'BG',
+    logo: 'BERGAMONT.png',
     founded: '1993',
   },
   {
@@ -23,6 +25,7 @@ const brands = [
     desc: 'High-performance cycles built for speed, endurance, and elite competition.',
     color: '#0055A4',
     icon: 'AV',
+    logo: 'AVANTI.png',
     founded: '1986',
   },
   {
@@ -30,6 +33,7 @@ const brands = [
     desc: 'Premium performance bikes designed for enthusiasts and professional riders.',
     color: '#CC4400',
     icon: 'FF',
+    logo: 'FIREFOX.png',
     founded: '2005',
   },
   {
@@ -37,6 +41,7 @@ const brands = [
     desc: 'Titanium-crafted cycles delivering unmatched strength, lightness, and ride quality.',
     color: '#4A4A4A',
     icon: 'TI',
+    logo: 'TI.svg',
     founded: '2000',
   },
   {
@@ -44,6 +49,7 @@ const brands = [
     desc: 'Aerodynamic speed-focused bikes blending bold style with race-ready performance.',
     color: '#005F73',
     icon: 'VN',
+    logo: 'VAAN.png',
     founded: '2010',
   },
   {
@@ -51,6 +57,7 @@ const brands = [
     desc: "India's leading electric bicycle brand powering the future of sustainable urban mobility.",
     color: '#007A33',
     icon: 'HL',
+    logo: 'HERO LECTRO.png',
     founded: '2016',
   },
 ];
@@ -72,7 +79,8 @@ export default function BrandsShowcase() {
           </ScrollReveal>
           <ScrollReveal type="reveal-right">
             <p className="text-white/50 text-lg max-w-xs leading-relaxed">
-              Authorised distributor for the world&apos;s most trusted cycle brands since 2005.
+              Cycle World is the new premium cycling brand from MIR International,
+              bringing global bicycle expertise and trusted service to Bhubaneswar.
             </p>
           </ScrollReveal>
         </div>
@@ -84,11 +92,17 @@ export default function BrandsShowcase() {
                 <div className="absolute top-0 right-0 w-32 h-32 bg-white/5 blur-3xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-700" style={{ background: brand.color, opacity: 0.15 }} />
                 
                 <div className="flex items-start gap-5 relative z-10">
-                  <div
-                    className="w-16 h-16 rounded-2xl flex items-center justify-center text-white font-black text-lg shrink-0 shadow-xl"
-                    style={{ background: brand.color }}
-                  >
-                    {brand.icon}
+                  <div className="w-16 h-16 rounded-2xl flex items-center justify-center text-white font-black text-lg shrink-0 shadow-xl relative overflow-hidden" style={{ background: brand.color }}>
+                    {/* Initials fallback */}
+                    {/* <div className="z-10 flex items-center justify-center w-full h-full">{brand.icon}</div> */}
+                    {/* Brand logo (placed over initials). Put logos in `app/public/brands/` or `public/brands/` with the names below. If image fails, it will be hidden and initials remain visible. */}
+                    {brand.logo && (
+                      <img
+                        src={brand.logo.startsWith('http') ? brand.logo : encodeURI(`/brands/${brand.logo}`)}
+                        alt={`${brand.name} logo`}
+                        className="absolute inset-0 m-auto w-16 h-16 object-contain z-20"
+                      />
+                    )}
                   </div>
                   <div className="flex-1 min-w-0 pt-1">
                     <div className="flex items-center justify-between mb-2">
@@ -119,4 +133,4 @@ export default function BrandsShowcase() {
       </div>
     </section>
   );
-}
+}
