@@ -59,7 +59,7 @@ export default function Footer() {
           <div>
             <h4 className="text-sm font-bold tracking-widest uppercase text-white/40 mb-5">Our Brands</h4>
             <ul className="space-y-3">
-              {['Hero Cycles', 'Atlas Cycles', 'Avon Cycles', 'Firefox Bikes', 'Hercules', 'BSA'].map((brand) => (
+              {['GIANT', 'BERGAMONT', 'AVANTI', 'FIREFOX', 'TI', 'VAAN', 'HERO LECTRO'].map((brand) => (
                 <li key={brand}>
                   <span className="text-white/60 text-sm flex items-center gap-2 group cursor-default">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#E8320A]" />
