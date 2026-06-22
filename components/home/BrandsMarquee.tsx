@@ -3,13 +3,18 @@
 import { motion } from 'framer-motion';
 
 const brands = [
-  { name: 'GIANT', tagline: 'World\'s Largest' },
-  { name: 'BERGAMONT', tagline: 'German Precision' },
-  { name: 'AVANTI', tagline: 'Premium Series' },
   { name: 'FIREFOX', tagline: 'Performance Rides' },
-  { name: 'TI', tagline: 'Performance Refined' },
-  { name: 'VAAN', tagline: 'Speed & Style' },
-  { name: 'HERO LECTRO', tagline: 'Electric Mobility' },
+  { name: 'TARONTO', tagline: 'Urban Commute' },
+  { name: 'NORWAY', tagline: 'Rugged Comfort' },
+  { name: 'HERCULES', tagline: 'Built Tough' },
+  { name: 'MACH CITY', tagline: 'Rediscover City Cycling' },
+  { name: 'KAYA', tagline: 'Eco Comfort' },
+  { name: 'HERO LECTRO', tagline: 'Smart Electric' },
+  { name: 'VAAN', tagline: 'Premium E-Bikes' },
+  { name: 'TI CYCLES', tagline: 'Murugappa Group' },
+  { name: 'PRO BIKE', tagline: 'Premium Accessories' },
+  { name: 'SYNCROSS', tagline: 'Precision Components' },
+  { name: 'VANNUM', tagline: 'Safety & Quality' },
 ];
 
 export default function BrandsMarquee() {

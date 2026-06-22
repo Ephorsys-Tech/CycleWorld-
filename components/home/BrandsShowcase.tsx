@@ -4,61 +4,126 @@ import ScrollReveal from '@/components/shared/ScrollReveal';
 import Magnetic from '@/components/shared/Magnetic';
 
 const brands = [
+  // Indian
   {
-    name: 'GIANT',
-    desc: "World's largest bicycle manufacturer, known for cutting-edge technology and global performance.",
-    color: '#ffffff',
-    icon: 'GI',
-    logo: 'giant.png',
-    founded: '1972',
-  },
-  {
-    name: 'BERGAMONT',
-    desc: 'German precision engineering crafting premium bikes for road, trail, and urban riding.',
-    color: '#ffffff',
-    icon: 'BG',
-    logo: 'BERGAMONT.png',
-    founded: '1993',
-  },
-  {
-    name: 'AVANTI',
-    desc: 'High-performance cycles built for speed, endurance, and elite competition.',
-    color: '#0055A4',
-    icon: 'AV',
-    logo: 'AVANTI.png',
-    founded: '1986',
-  },
-  {
-    name: 'FIREFOX',
-    desc: 'Premium performance bikes designed for enthusiasts and professional riders.',
+    name: 'Firefox',
+    category: 'Indian',
+    desc: 'Premium performance bikes designed for enthusiasts and professional riders. Premium ride, urban performance.',
     color: '#CC4400',
     icon: 'FF',
     logo: 'FIREFOX.png',
     founded: '2005',
   },
   {
-    name: 'TI',
-    desc: 'Titanium-crafted cycles delivering unmatched strength, lightness, and ride quality.',
-    color: '#4A4A4A',
+    name: 'Taronto',
+    category: 'Indian',
+    desc: 'Sleek and stylish cycles designed for urban commuting, fitness, and recreational road riding.',
+    color: '#1A365D',
+    icon: 'TR',
+    logo: 'taronto.png',
+    founded: '2012',
+  },
+  {
+    name: 'Norway',
+    category: 'Indian',
+    desc: 'Robust builds and comfortable geometry designed for both city paths and rugged trails.',
+    color: '#2D3748',
+    icon: 'NW',
+    logo: 'norway.png',
+    founded: '2015',
+  },
+  {
+    name: 'Indian',
+    category: 'Indian',
+    desc: 'Timeless Indian bicycle heritage built with modern components for reliability and daily utility.',
+    color: '#7B341E',
+    icon: 'IN',
+    logo: 'indian.png',
+    founded: '1998',
+  },
+  {
+    name: 'TI Cycles',
+    category: 'Indian',
+    desc: 'TI Cycles from Murugappa Group, delivering heritage, quality and reliability for generations across India.',
+    color: '#1A202C',
     icon: 'TI',
     logo: 'TI.svg',
-    founded: '2000',
+    founded: '1949',
+  },
+  // Hercules Group
+  {
+    name: 'Hercules',
+    category: 'Hercules & Co.',
+    desc: 'The symbol of strength and ruggedness for decades. Built tough to handle all Indian terrains.',
+    color: '#2B6CB0',
+    icon: 'HC',
+    logo: 'hercules.png',
+    founded: '1951',
   },
   {
-    name: 'VAAN',
-    desc: 'Aerodynamic speed-focused bikes blending bold style with race-ready performance.',
-    color: '#005F73',
-    icon: 'VN',
-    logo: 'VAAN.png',
-    founded: '2010',
+    name: 'Mach City',
+    category: 'Hercules & Co.',
+    desc: 'Lightweight and stylish urban bicycles designed to help you rediscover the joy of city riding.',
+    color: '#319795',
+    icon: 'MC',
+    logo: 'machcity.png',
+    founded: '2015',
   },
   {
-    name: 'HERO LECTRO',
-    desc: "India's leading electric bicycle brand powering the future of sustainable urban mobility.",
-    color: '#007A33',
+    name: 'Kaya',
+    category: 'Hercules & Co.',
+    desc: 'Eco-friendly, modern comfort bicycles designed for active and healthy lifestyles.',
+    color: '#D69E2E',
+    icon: 'KY',
+    logo: 'kaya.png',
+    founded: '2021',
+  },
+  // Electric
+  {
+    name: 'Hero Lectro',
+    category: 'Electric',
+    desc: "India's leading smart electric cycle brand, offering pedal-assist and throttle modes for effortless commuting.",
+    color: '#22543D',
     icon: 'HL',
     logo: 'HERO LECTRO.png',
     founded: '2016',
+  },
+  {
+    name: 'Vaan',
+    category: 'Electric',
+    desc: 'Premium smart electric bikes blending eco-conscious design with cutting-edge styling and performance.',
+    color: '#005F73',
+    icon: 'VN',
+    logo: 'VAAN.png',
+    founded: '2020',
+  },
+  // Parts
+  {
+    name: 'Pro Bike',
+    category: 'Parts & Gear',
+    desc: 'High-performance cycle accessories and premium parts designed for professional standards.',
+    color: '#4A5568',
+    icon: 'PB',
+    logo: 'probike.png',
+    founded: '2010',
+  },
+  {
+    name: 'Syncross',
+    category: 'Parts & Gear',
+    desc: 'Precision-engineered bicycle parts, components, and accessories trusted by elite riders globally.',
+    color: '#742A2A',
+    icon: 'SC',
+    logo: 'syncross.png',
+    founded: '1986',
+  },
+  {
+    name: 'Vannum',
+    category: 'Parts & Gear',
+    desc: 'Premium components and parts built for endurance, speed, and safety.',
+    color: '#2C5282',
+    icon: 'VN',
+    logo: 'vannum.png',
+    founded: '2018',
   },
 ];
 
@@ -109,7 +174,12 @@ export default function BrandsShowcase() {
                       <h3 className="font-bold text-white text-lg group-hover:text-[#E8320A] transition-colors duration-300">
                         {brand.name}
                       </h3>
-                      <span className="text-white/30 text-xs font-medium tracking-wide uppercase">Est. {brand.founded}</span>
+                      <span className="text-white/30 text-[10px] font-medium tracking-wide uppercase">Est. {brand.founded}</span>
+                    </div>
+                    <div className="mb-2">
+                      <span className="inline-block px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-[9px] font-black text-[#E8320A] uppercase tracking-wider">
+                        {brand.category}
+                      </span>
                     </div>
                     <p className="text-white/50 text-sm leading-relaxed">{brand.desc}</p>
                   </div>

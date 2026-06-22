@@ -5,7 +5,8 @@ import OurPhilosophy from '@/components/about/OurPhilosophy';
 import OurStory from '@/components/about/ourstory';
 import WhoWeAre from '@/components/about/whoweare';
 import { motion } from 'framer-motion';
-import { Target, Eye, Users, Award, TrendingUp, Bike, Zap, Globe, Cpu } from 'lucide-react';
+import { Target, Eye, Users, Award, TrendingUp, Bike, Zap, Globe, Cpu, Wrench } from 'lucide-react';
+import LegacyBanner from '@/components/shared/LegacyBanner';
 
 const milestones = [
   { id: '01', year: '2017', title: 'Heritage Origins', desc: 'Established in Bhubaneswar with a focus on premium mobility and local trust.' },
@@ -16,7 +17,7 @@ const milestones = [
 
 const values = [
   { icon: Award, title: 'Absolute Quality', desc: 'Sourcing only the finest engineering from global market leaders.' },
-  { icon: Users, title: 'Human Centric', desc: 'Service driven by enthusiasts, for enthusiasts.' },
+  { icon: Wrench, title: 'Excellent Service', desc: 'Providing excellent service all the time with manufacturer-trained technicians.' },
   { icon: Target, title: 'Precision Focus', desc: 'Every component, every build, checked to perfection.' },
   { icon: Globe, title: 'Statewide Impact', desc: 'A network spanning every corner of Odisha.' },
 ];
@@ -31,67 +32,10 @@ export default function AboutPage() {
     <main className="bg-[#030303] min-h-screen text-white overflow-hidden pb-20">
 
       {/* Hero Section */}
-      <section className="relative min-h-screen sm:min-h-[85vh] flex items-center justify-center pt-28 sm:pt-32 pb-16 sm:pb-20 overflow-hidden">
+     
 
-        {/* ✅ ONLY CHANGE: Background image added */}
-        <div className="absolute inset-0">
-          <img
-            src="https://images.pexels.com/photos/1149601/pexels-photo-1149601.jpeg?auto=compress&cs=tinysrgb&w=1600"
-            alt=""
-            className="w-full h-full object-cover object-center"
-          />
-          {/* Dark overlay so existing text remains readable */}
-          <div className="absolute inset-0 bg-[#030303]/75" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#030303] via-transparent to-[#030303]/40" />
-        </div>
-
-        {/* Glow — unchanged */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[200px] sm:w-[450px] lg:w-[600px] h-[200px] sm:h-[450px] lg:h-[600px] bg-[#E8320A]/15 rounded-full blur-[100px] pointer-events-none opacity-40 mix-blend-screen" />
-
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-6 text-center">
-          
-          {/* Badge — unchanged */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 rounded-full bg-white/5 border border-white/10 mb-6 sm:mb-8 backdrop-blur-xl"
-          >
-            <Zap className="w-3 h-3 text-[#E8320A] fill-[#E8320A] flex-shrink-0" />
-            <span className="text-[9px] sm:text-[10px] font-bold tracking-[0.15em] sm:tracking-[0.2em] uppercase text-[#E8320A] whitespace-nowrap">
-              Legacy Reimagined
-            </span>
-          </motion.div>
-
-          {/* Heading — unchanged */}
-          <h1
-            className="font-black tracking-tight leading-[0.9] animate-blur-clear mb-6 sm:mb-8 w-full"
-            style={{ fontSize: 'clamp(32px, 8.5vw, 110px)' }}
-          >
-            ENGINEERING
-            <br />
-            <span className="text-primary italic font-serif font-light">EXCELLENCE</span>
-          </h1>
-
-          {/* Subtext — unchanged */}
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 0.6 }}
-            transition={{ duration: 1, delay: 0.5 }}
-            className="text-sm sm:text-base md:text-lg lg:text-xl max-w-[280px] sm:max-w-lg md:max-w-2xl mx-auto font-medium leading-relaxed"
-          >
-            Since 2017, Cycle World has been the quiet force behind Odisha's premium mobility movement.
-            Blurring the lines between tech and heritage.
-          </motion.p>
-        </div>
-
-        {/* Rotating ring — unchanged */}
-        <motion.div
-          animate={{ rotate: 360 }}
-          transition={{ duration: 60, repeat: Infinity, ease: 'linear' }}
-          className="absolute -bottom-20 sm:-bottom-40 left-1/2 -translate-x-1/2 w-[280px] sm:w-[600px] lg:w-[800px] h-[280px] sm:h-[600px] lg:h-[800px] border border-white/5 rounded-full pointer-events-none"
-        />
-      </section>
+      {/* Legacy Banner */}
+      <LegacyBanner />
 
       {/* Who We Are — unchanged */}
       <section>
@@ -139,7 +83,7 @@ export default function AboutPage() {
               </div>
             </motion.div>
 
-            {/* Small Stat Bento Card */}
+            {/* Finance Facility Bento Card */}
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               whileInView={{ opacity: 1, scale: 1 }}
@@ -148,13 +92,15 @@ export default function AboutPage() {
               className="md:col-span-4 bg-primary text-background rounded-[2rem] sm:rounded-[2.5rem] p-7 sm:p-10 flex flex-col justify-between min-h-[220px] sm:min-h-0"
             >
               <div className="w-12 h-12 rounded-2xl bg-black/10 flex items-center justify-center">
-                <TrendingUp className="w-6 h-6" />
+                <svg className="w-6 h-6 text-background" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
               </div>
               <div>
                 <h4 className="text-3xl sm:text-4xl font-black tracking-tighter uppercase mb-3 sm:mb-4 leading-none italic">
-                  UNSTOPPABLE <br /> MOMENTUM
+                  EASY <br /> FINANCE
                 </h4>
-                <p className="text-black/70 font-bold text-sm">Expanding our specialized network to all 30 districts by 2026.</p>
+                <p className="text-black/70 font-bold text-sm">Instant finance options & low-interest EMIs available on all premium cycles.</p>
               </div>
             </motion.div>
 

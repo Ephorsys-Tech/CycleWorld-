@@ -64,8 +64,8 @@ export default function ContactPage() {
             alt=""
             className="w-full h-full object-cover object-center"
           />
-          <div className="absolute inset-0 bg-[#030303]/80" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#030303] via-[#030303]/40 to-[#030303]/50" />
+          <div className="absolute inset-0 bg-[#030303]/10" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#030303] via-[#030303]/20 to-transparent" />
         </div>
 
         <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#E8320A]/10 rounded-full blur-[120px] pointer-events-none opacity-50" />
