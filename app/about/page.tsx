@@ -1,4 +1,4 @@
-
+  
 'use client';
 
 import OurPhilosophy from '@/components/about/OurPhilosophy';
