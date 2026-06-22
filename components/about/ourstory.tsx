@@ -104,10 +104,9 @@ export default function OurStory() {
             </p>
 
             <p style={{ color: '#555', fontSize: '14px', lineHeight: 1.8, marginBottom: '12px' }}>
-              With this vision, we established our flagship showroom to create more than just a
-              retail space — it's a hub for the cycling community. Whether it's a beginner buying
-              their first bicycle or a professional upgrading to elite gear, Cycle World has become
-              the trusted destination for riders of all levels.
+              As a proud unit of the MIR International Group, we established our flagship showroom to create more than just a
+              retail space — it's a hub for the cycling community, backed by international standards of trade and premium service. Whether it's a beginner buying
+              their first bicycle or a professional upgrading to elite gear, Cycle World has become the trusted destination for riders of all levels.
             </p>
 
             <p style={{ color: '#555', fontSize: '14px', lineHeight: 1.8, marginBottom: '0' }}>

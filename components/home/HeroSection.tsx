@@ -65,11 +65,32 @@ export default function HeroSection() {
 
       <div className="relative z-10 flex flex-col justify-center flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-20 sm:pt-24">
         <div className="max-w-3xl">
+          {/* Brand Presentation */}
+          <motion.div
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3, duration: 0.8 }}
+            className="mb-8 flex flex-col gap-1.5"
+          >
+            <span className="text-white text-4xl sm:text-5xl md:text-6xl font-black tracking-tight uppercase leading-none">
+              Cycle<span className="text-[#E8320A]">World</span>
+            </span>
+            <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 mt-1">
+              <span className="text-white/60 text-[10px] sm:text-xs font-bold tracking-[0.2em] uppercase">
+                A Unit of MIR International Group
+              </span>
+              <span className="hidden sm:inline text-white/20">|</span>
+              <span className="text-[#E8320A] text-[9px] sm:text-[10px] font-bold tracking-[0.15em] uppercase">
+                Your Cycle & E-Bike Source
+              </span>
+            </div>
+          </motion.div>
+
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.5, duration: 0.8 }}
-            className="inline-flex items-center gap-2 mb-6"
+            className="inline-flex items-center gap-2 mb-4"
           >
             <span className="w-8 h-px bg-[#E8320A]" />
             <span className="text-[#E8320A] text-xs font-bold tracking-widest uppercase">
