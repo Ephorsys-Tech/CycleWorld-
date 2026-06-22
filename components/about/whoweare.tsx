@@ -7,7 +7,7 @@ import { MapPin, Bike, Shield, Wrench, Globe, Zap } from 'lucide-react';
 const highlights = [
   { icon: Bike, label: 'Multi-Brand Showroom', desc: 'Road, MTB, hybrid & e-bikes under one roof' },
   { icon: Shield, label: 'Authorized Dealer', desc: '100% genuine products with full warranty' },
-  { icon: Wrench, label: 'Expert Service', desc: 'Manufacturer-trained technicians on site' },
+  { icon: Wrench, label: 'Excellent Service', desc: 'Providing excellent service all the time' },
   { icon: Globe, label: 'Global Brands', desc: 'World-class names, local accessibility' },
 ];
 
@@ -69,7 +69,7 @@ export default function WhoWeAre() {
             </h2>
 
             <p style={{ color: '#333', fontSize: '15px', lineHeight: 1.8, marginBottom: '12px', fontWeight: 500 }}>
-              Cycle World Bhubaneswar is the city's premier destination for cycling enthusiasts,
+              Cycle World Bhubaneswar, under the aegis of the MIR International Group, is the city's premier destination for cycling enthusiasts,
               athletes, and fitness-driven individuals. Strategically located in{' '}
               <strong style={{ color: '#111' }}>Kalinga Nagar on Sum Hospital Road</strong>,
               we are a premium multi-brand bicycle showroom.
@@ -87,17 +87,33 @@ export default function WhoWeAre() {
             </p>
 
             {/* Location */}
-            <div style={{
-              display: 'inline-flex', alignItems: 'center', gap: '8px',
-              padding: '10px 16px', borderRadius: '12px',
-              background: '#fff', border: '1px solid #e0e0e0',
-              maxWidth: '100%',  // ✅ FIX: stays within container
-            }}>
-              <MapPin style={{ width: '14px', height: '14px', color: '#333', flexShrink: 0 }} />
-              <span style={{ color: '#555', fontSize: '13px', fontWeight: 500, wordBreak: 'break-word' }}>
-                Kalinga Nagar, Sum Hospital Road, Bhubaneswar
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Cycleworld+MIR+INTL+Plot+788+Sum+Hospital+Road+Bharatpur+Bhubaneswar+Odisha+751029"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                display: 'inline-flex', alignItems: 'center', gap: '8px',
+                padding: '10px 16px', borderRadius: '12px',
+                background: '#fff', border: '1px solid #e0e0e0',
+                maxWidth: '100%',
+                textDecoration: 'none',
+                cursor: 'pointer',
+                transition: 'all 0.2s ease'
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.borderColor = '#E8320A';
+                e.currentTarget.style.background = '#FEF2F2';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.borderColor = '#e0e0e0';
+                e.currentTarget.style.background = '#fff';
+              }}
+            >
+              <MapPin style={{ width: '14px', height: '14px', color: '#E8320A', flexShrink: 0 }} />
+              <span style={{ color: '#333', fontSize: '13px', fontWeight: 600, wordBreak: 'break-word' }}>
+                Kalinga Nagar, Sum Hospital Road, Bhubaneswar (Click to Open Map)
               </span>
-            </div>
+            </a>
           </motion.div>
 
           {/* RIGHT IMAGE */}

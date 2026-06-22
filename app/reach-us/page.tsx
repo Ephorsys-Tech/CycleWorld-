@@ -237,7 +237,7 @@ export default function ReachUs() {
             alt=""
             style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center' }}
           />
-          <div style={{ position: 'absolute', inset: 0, background: 'rgba(3,3,3,0.80)' }} />
+          <div style={{ position: 'absolute', inset: 0 }} />
           <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, #030303 0%, rgba(3,3,3,0.40) 50%, rgba(3,3,3,0.50) 100%)' }} />
         </div>
 
@@ -310,13 +310,19 @@ export default function ReachUs() {
                   <ArrowRight size={15} className="pill-arrow" style={{ marginLeft: 'auto', opacity: 0.3 }} />
                 </a>
 
-                <div className="contact-pill" style={{ cursor: 'default' }}>
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=Cycleworld+MIR+INTL+Plot+788+Sum+Hospital+Road+Bharatpur+Bhubaneswar+Odisha+751029"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="contact-pill"
+                >
                   <div className="pill-icon"><MapPin size={18} /></div>
                   <div>
                     <div className="pill-label" style={{ fontSize: '0.7rem', color: '#888', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em' }}>Visit The Showroom</div>
                     <div className="pill-text" style={{ fontWeight: 700, color: '#0D0D0D', fontSize: '0.93rem' }}>Kalinga Nagar, Sum Hospital Road, Bhubaneswar</div>
                   </div>
-                </div>
+                  <ArrowRight size={15} className="pill-arrow" style={{ marginLeft: 'auto', opacity: 0.3 }} />
+                </a>
               </div>
 
               {/* Badges */}

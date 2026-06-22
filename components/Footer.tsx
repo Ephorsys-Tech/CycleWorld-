@@ -7,18 +7,35 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
           <div className="lg:col-span-1">
-            <div className="flex items-center gap-3 mb-5">
-              <div className="w-10 h-10 bg-[#E8320A] rounded-xl flex items-center justify-center">
-                <Bike className="w-5 h-5 text-white" />
+            <div className="flex items-center gap-4 mb-5">
+              <div className="w-12 h-12 bg-white rounded-xl overflow-hidden flex items-center justify-center p-0.5 border border-white/10 shrink-0">
+                <img src="/mylogo.jpeg" alt="CycleWorld Logo" className="w-full h-full object-contain rounded-lg" />
               </div>
               <div>
-                <div className="font-black text-lg">Cycle World</div>
-                <div className="text-[10px] text-white/40 tracking-widest uppercase">Trusted Distributor</div>
+                <div className="font-black text-xl tracking-tight leading-none text-white">
+                  Cycle<span className="text-[#E8320A]">World</span>
+                </div>
+                <div className="text-[9px] text-white/40 tracking-widest uppercase mt-1">A Unit of MIR International</div>
               </div>
             </div>
-            <p className="text-white/50 text-sm leading-relaxed mb-6">
-              Odisha's most trusted cycle distributor since 2005. Bringing premium brands to every corner of the state.
+            <p className="text-[#E8320A] text-xs font-black tracking-widest uppercase mb-3">
+              Your Cycle & E-Bike Source
             </p>
+            <p className="text-white/50 text-sm leading-relaxed mb-5">
+              Odisha's most trusted cycle distributor and dealer since 2005. Bringing premium brands to every corner of the state under MIR International Group.
+            </p>
+            {/* Finance facility badge */}
+            <div className="p-3.5 bg-white/[0.03] border border-white/10 rounded-2xl flex items-center gap-3 mb-6 max-w-xs">
+              <div className="w-9 h-9 rounded-xl bg-[#E8320A]/10 flex items-center justify-center shrink-0">
+                <svg className="w-5 h-5 text-[#E8320A]" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <div>
+                <div className="text-xs font-bold text-white">Finance Facility Available</div>
+                <div className="text-[10px] text-white/40">Own your dream cycle with easy EMIs</div>
+              </div>
+            </div>
             <div className="flex items-center gap-3">
               <a href="#" className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#E8320A] transition-colors duration-300">
                 <Facebook className="w-4 h-4" />
@@ -59,7 +76,7 @@ export default function Footer() {
           <div>
             <h4 className="text-sm font-bold tracking-widest uppercase text-white/40 mb-5">Our Brands</h4>
             <ul className="space-y-3">
-              {['GIANT', 'BERGAMONT', 'AVANTI', 'FIREFOX', 'TI', 'VAAN', 'HERO LECTRO'].map((brand) => (
+              {['FIREFOX', 'HERCULES', 'HERO LECTRO', 'VAAN', 'TI CYCLES', 'MACH CITY'].map((brand) => (
                 <li key={brand}>
                   <span className="text-white/60 text-sm flex items-center gap-2 group cursor-default">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#E8320A]" />
@@ -86,10 +103,15 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <div className="flex items-start gap-3 text-white/60 text-sm">
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=Cycleworld+MIR+INTL+Plot+788+Sum+Hospital+Road+Bharatpur+Bhubaneswar+Odisha+751029"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-start gap-3 text-white/60 hover:text-[#E8320A] transition-colors text-sm group"
+                >
                   <MapPin className="w-4 h-4 mt-0.5 text-[#E8320A] shrink-0" />
-                  <span>123, Market Road, Bhubaneswar, Odisha - 751001</span>
-                </div>
+                  <span>Kalinga Nagar, Sum Hospital Road, Bhubaneswar, Odisha - 751029 (Click for Maps)</span>
+                </a>
               </li>
               <li>
                 <a

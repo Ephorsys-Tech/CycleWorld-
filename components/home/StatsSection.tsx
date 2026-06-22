@@ -54,7 +54,7 @@ export default function StatsSection() {
             <span className="w-8 h-px bg-[#E8320A]" />
           </span>
           <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-white leading-[1.1] tracking-tight">
-            Odisha&apos;s Most Trusted<br />Cycle Distributor
+            Odisha&apos;s Most Trusted<br />Cycle Distributor and Dealer
           </h2>
         </ScrollReveal>
 

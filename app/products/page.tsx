@@ -9,21 +9,52 @@ import { Search, X, Bike, ArrowUpRight, MessageSquare, Zap, LayoutGrid } from 'l
 
 const categories = [
   { id: 'all', label: 'ALL COLLECTIONS', icon: LayoutGrid },
-  { id: 'mtb', label: 'TERRAIN MASTERS', icon: Zap },
-  { id: 'electric', label: 'ELECTRIC SERIES', icon: Zap },
-  { id: 'gear', label: 'URBAN GEAR', icon: Zap },
-  { id: 'kids', label: 'JUNIOR SERIES', icon: Zap },
+  { id: 'indian', label: 'INDIAN CLASSICS', icon: Zap },
+  { id: 'hercules', label: 'HERCULES & CO.', icon: Zap },
+  { id: 'electric', label: 'ELECTRIC MOBILITY', icon: Zap },
+  { id: 'parts', label: 'PARTS & ACCESSORIES', icon: Zap },
 ];
 
 const products = [
-  { id: 1, brand: 'GIANT', category: 'gear', logo: 'giant.png', specs: ['Race pedigree', 'Advanced alloy'], tag: 'Heritage' },
-  { id: 2, brand: 'BERGAMONT', category: 'mtb', logo: 'BERGAMONT.png', specs: ['German precision', 'Trail ready'], tag: 'Elite' },
-  { id: 3, brand: 'AVANTI', category: 'gear', logo: 'AVANTI.png', specs: ['Speed focused', 'Endurance built'], tag: 'Signature' },
-  { id: 4, brand: 'FIREFOX', category: 'electric', logo: 'FIREFOX.png', specs: ['Premium ride', 'Urban performance'], tag: 'Future' },
-  { id: 5, brand: 'TI', category: 'gear', logo: 'TI.svg', specs: ['Titanium strength', 'Feather light'], tag: 'Pro' },
-  { id: 6, brand: 'VAAN', category: 'electric', logo: 'VAAN.png', specs: ['Aerodynamic', 'Race inspired'], tag: 'Velocity' },
-  { id: 7, brand: 'HERO LECTRO', category: 'electric', logo: 'HERO LECTRO.png', specs: ['Eco-friendly', 'Smart mobility'], tag: 'Sustainable' },
+  // Indian
+  { id: 1, brand: 'Firefox', category: 'indian', logo: 'FIREFOX.png', specs: ['Premium Ride', 'Urban performance'], tag: 'Indian' },
+  { id: 2, brand: 'Taronto', category: 'indian', logo: 'taronto.png', specs: ['Sleek & Stylish', 'Fitness focused'], tag: 'Indian' },
+  { id: 3, brand: 'Norway', category: 'indian', logo: 'norway.png', specs: ['Rugged build', 'All-terrain comfort'], tag: 'Indian' },
+  { id: 4, brand: 'Indian', category: 'indian', logo: 'indian.png', specs: ['Classic heritage', 'Daily commute utility'], tag: 'Indian' },
+  { id: 5, brand: 'TI Cycles', category: 'indian', logo: 'TI.svg', specs: ['Murugappa Group', 'Trusted heritage'], tag: 'Indian' },
+  // Hercules Group
+  { id: 6, brand: 'Hercules', category: 'hercules', logo: 'hercules.png', specs: ['Built tough', 'Legendary strength'], tag: 'Classic' },
+  { id: 7, brand: 'Mach City', category: 'hercules', logo: 'machcity.png', specs: ['Lightweight alloy', 'Rediscover city riding'], tag: 'Classic' },
+  { id: 8, brand: 'Kaya', category: 'hercules', logo: 'kaya.png', specs: ['Comfort geometry', 'Eco healthy lifestyle'], tag: 'Classic' },
+  // Electric
+  { id: 9, brand: 'Hero Lectro', category: 'electric', logo: 'HERO LECTRO.png', specs: ['Pedal assist', 'Lithium battery'], tag: 'Electric' },
+  { id: 10, brand: 'Vaan', category: 'electric', logo: 'VAAN.png', specs: ['Aerodynamic style', 'Premium smart commuter'], tag: 'Electric' },
+  // Parts
+  { id: 11, brand: 'Pro Bike', category: 'parts', logo: 'probike.png', specs: ['Accessories', 'High-performance parts'], tag: 'Parts' },
+  { id: 12, brand: 'Syncross', category: 'parts', logo: 'syncross.png', specs: ['Precision parts', 'Elite accessories'], tag: 'Parts' },
+  { id: 13, brand: 'Vannum', category: 'parts', logo: 'vannum.png', specs: ['Endurance parts', 'Rider safety gear'], tag: 'Parts' },
 ];
+
+function ProductLogo({ logo, brand }: { logo: string; brand: string }) {
+  const [error, setError] = useState(false);
+
+  if (error || !logo) {
+    return (
+      <div className="relative text-white/40 uppercase tracking-[0.2em] text-base font-black text-center px-4">
+        {brand}
+      </div>
+    );
+  }
+
+  return (
+    <img
+      src={`/brands/${logo}`}
+      alt={`${brand} logo`}
+      onError={() => setError(true)}
+      className="relative max-h-36 max-w-[80%] object-contain transition-transform duration-500 group-hover:scale-105"
+    />
+  );
+}
 
 function ProductsContent() {
   const searchParams = useSearchParams();
@@ -60,8 +91,8 @@ function ProductsContent() {
             alt=""
             className="w-full h-full object-cover object-center"
           />
-          <div className="absolute inset-0 bg-[#030303]/80" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#030303] via-[#030303]/40 to-[#030303]/60" />
+          <div className="absolute inset-0 bg-[#030303]/40" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#030303] via-[#030303]/20 to-transparent" />
         </div>
 
         {/* unchanged glow */}
@@ -156,19 +187,9 @@ function ProductsContent() {
                     className="group"
                   >
                     <div className="glass-morphic rounded-[2.5rem] overflow-hidden magnetic-hover h-full p-4 flex flex-col">
-                      <div className="relative h-72 rounded-[2rem] overflow-hidden mb-8 flex items-center justify-center bg-white/5 border border-white/10">
-                        <div className="absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-white/10" />
-                        {product.logo ? (
-                          <img
-                            src={`/brands/${product.logo}`}
-                            alt={`${product.brand} logo`}
-                            className="relative max-h-40 max-w-full object-contain"
-                          />
-                        ) : (
-                          <div className="relative text-white/40 uppercase tracking-[0.2em] text-xs font-black">
-                            Brand asset unavailable
-                          </div>
-                        )}
+                      <div className="relative h-72 rounded-[2rem] overflow-hidden mb-8 flex items-center justify-center bg-white/90 border border-white/20 shadow-lg">
+                        <div className="absolute inset-0 bg-gradient-to-br from-white/40 via-transparent to-white/10" />
+                        <ProductLogo logo={product.logo} brand={product.brand} />
                         {product.tag && (
                            <div className="absolute top-6 left-6">
                               <span className="px-4 py-1.5 rounded-full bg-white text-background text-[9px] font-black uppercase tracking-widest">
