@@ -1,3 +1,6 @@
+'use client';
+
+import { useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import ScrollReveal from '@/components/shared/ScrollReveal';
@@ -8,43 +11,34 @@ const brands = [
   {
     name: 'Firefox',
     category: 'Indian',
-    desc: 'Premium performance bikes designed for enthusiasts and professional riders. Premium ride, urban performance.',
+    desc: 'Firefox lilFox brings together style, moments and endless tales of mischief.lilFox brings together style, moments and endless tales of mischief.',
     color: '#CC4400',
     icon: 'FF',
-    logo: 'FIREFOX.png',
+    logo: 'fire.png',
     founded: '2005',
   },
   {
     name: 'Taronto',
     category: 'Indian',
-    desc: 'Sleek and stylish cycles designed for urban commuting, fitness, and recreational road riding.',
+    desc: 'At Toronto Bicycles we are all about the thrill of the ride. Born from a love of biking',
     color: '#1A365D',
     icon: 'TR',
-    logo: 'taronto.png',
+    logo: 'TORNATO.png',
     founded: '2012',
   },
   {
     name: 'Norway',
     category: 'Indian',
-    desc: 'Robust builds and comfortable geometry designed for both city paths and rugged trails.',
+    desc: ' our bikes are crafted for the non-conformist, the adventurous, and the fitness enthusiasts.',
     color: '#2D3748',
     icon: 'NW',
     logo: 'norway.png',
     founded: '2015',
   },
   {
-    name: 'Indian',
-    category: 'Indian',
-    desc: 'Timeless Indian bicycle heritage built with modern components for reliability and daily utility.',
-    color: '#7B341E',
-    icon: 'IN',
-    logo: 'indian.png',
-    founded: '1998',
-  },
-  {
     name: 'TI Cycles',
     category: 'Indian',
-    desc: 'TI Cycles from Murugappa Group, delivering heritage, quality and reliability for generations across India.',
+    desc: 'A legacy built on two wheels and endless passion TI Cycles, a proud Murugappa Group company — where heritage meets every horizon.',
     color: '#1A202C',
     icon: 'TI',
     logo: 'TI.svg',
@@ -75,8 +69,9 @@ const brands = [
     desc: 'Eco-friendly, modern comfort bicycles designed for active and healthy lifestyles.',
     color: '#D69E2E',
     icon: 'KY',
-    logo: 'kaya.png',
+    logo: 'Caya-Font-White.webp',
     founded: '2021',
+    darkBg: true,
   },
   // Electric
   {
@@ -97,37 +92,16 @@ const brands = [
     logo: 'VAAN.png',
     founded: '2020',
   },
-  // Parts
-  {
-    name: 'Pro Bike',
-    category: 'Parts & Gear',
-    desc: 'High-performance cycle accessories and premium parts designed for professional standards.',
-    color: '#4A5568',
-    icon: 'PB',
-    logo: 'probike.png',
-    founded: '2010',
-  },
-  {
-    name: 'Syncross',
-    category: 'Parts & Gear',
-    desc: 'Precision-engineered bicycle parts, components, and accessories trusted by elite riders globally.',
-    color: '#742A2A',
-    icon: 'SC',
-    logo: 'syncross.png',
-    founded: '1986',
-  },
-  {
-    name: 'Vannum',
-    category: 'Parts & Gear',
-    desc: 'Premium components and parts built for endurance, speed, and safety.',
-    color: '#2C5282',
-    icon: 'VN',
-    logo: 'vannum.png',
-    founded: '2018',
-  },
+
 ];
 
 export default function BrandsShowcase() {
+  const [failedLogos, setFailedLogos] = useState<Record<string, boolean>>({});
+
+  const handleImageError = (brandName: string) => {
+    setFailedLogos((prev) => ({ ...prev, [brandName]: true }));
+  };
+
   return (
     <section className="py-16 sm:py-24 lg:py-32 bg-[#0D0D0D] overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -153,36 +127,59 @@ export default function BrandsShowcase() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {brands.map((brand, i) => (
             <ScrollReveal key={brand.name} delay={i * 100} type="reveal-up">
-              <div className="group h-full p-8 rounded-[2rem] border border-white/5 hover:border-white/20 bg-white/[0.02] hover:bg-white/[0.04] transition-all duration-500 hover:-translate-y-2 cursor-pointer relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-32 h-32 bg-white/5 blur-3xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-700" style={{ background: brand.color, opacity: 0.15 }} />
-                
-                <div className="flex items-start gap-5 relative z-10">
-                  <div className="w-16 h-16 rounded-2xl flex items-center justify-center text-white font-black text-lg shrink-0 shadow-xl relative overflow-hidden" style={{ background: brand.color }}>
-                    {/* Initials fallback */}
-                    {/* <div className="z-10 flex items-center justify-center w-full h-full">{brand.icon}</div> */}
-                    {/* Brand logo (placed over initials). Put logos in `app/public/brands/` or `public/brands/` with the names below. If image fails, it will be hidden and initials remain visible. */}
-                    {brand.logo && (
+              <div
+                className="group h-full p-8 rounded-[2rem] border border-white/10 hover:border-white/20 transition-all duration-500 hover:-translate-y-2 cursor-pointer relative overflow-hidden shadow-lg hover:shadow-xl flex flex-col gap-6"
+                style={{
+                  background: `linear-gradient(135deg, ${brand.color} 0%, rgba(0, 0, 0, 0.45) 100%)`,
+                  backgroundColor: brand.color,
+                }}
+              >
+                <div className="absolute top-0 right-0 w-32 h-32 bg-white/5 blur-2xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
+
+                {/* Header section with Logo & Title/Tags */}
+                <div className="flex items-center gap-5 relative z-10">
+                  <div
+                    className="w-16 h-16 rounded-2xl flex items-center justify-center shadow-md relative overflow-hidden border shrink-0 transition-colors duration-300"
+                    style={{
+                      backgroundColor: brand.darkBg ? 'rgba(20, 20, 20, 0.95)' : 'rgba(255, 255, 255, 0.95)',
+                      borderColor: brand.darkBg ? `${brand.color}60` : `${brand.color}40`,
+                    }}
+                  >
+                    {/* Brand logo (if present and hasn't failed), or initials fallback */}
+                    {brand.logo && !failedLogos[brand.name] ? (
                       <img
                         src={brand.logo.startsWith('http') ? brand.logo : encodeURI(`/brands/${brand.logo}`)}
                         alt={`${brand.name} logo`}
-                        className="absolute inset-0 m-auto w-16 h-16 object-contain z-20"
+                        className={`absolute inset-0 w-full h-full object-contain p-2.5 z-20 transition-opacity duration-300 ${
+                          brand.darkBg ? '' : 'mix-blend-multiply'
+                        }`}
+                        onError={() => handleImageError(brand.name)}
                       />
+                    ) : (
+                      <span className="z-10 font-black text-lg uppercase tracking-wider select-none" style={{ color: brand.color }}>
+                        {brand.icon}
+                      </span>
                     )}
                   </div>
-                  <div className="flex-1 min-w-0 pt-1">
-                    <div className="flex items-center justify-between mb-2">
-                      <h3 className="font-bold text-white text-lg group-hover:text-[#E8320A] transition-colors duration-300">
+                  
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center justify-between mb-1.5 gap-2">
+                      <h3 className="font-bold text-white text-xl tracking-tight truncate transition-colors duration-300">
                         {brand.name}
                       </h3>
-                      <span className="text-white/30 text-[10px] font-medium tracking-wide uppercase">Est. {brand.founded}</span>
+                      <span className="text-white/60 text-[10px] font-medium tracking-wide uppercase shrink-0">Est. {brand.founded}</span>
                     </div>
-                    <div className="mb-2">
-                      <span className="inline-block px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-[9px] font-black text-[#E8320A] uppercase tracking-wider">
+                    <div>
+                      <span className="inline-block px-2.5 py-0.5 rounded-full bg-white/10 border border-white/10 text-[9px] font-black text-white uppercase tracking-wider">
                         {brand.category}
                       </span>
                     </div>
-                    <p className="text-white/50 text-sm leading-relaxed">{brand.desc}</p>
                   </div>
+                </div>
+
+                {/* Description - spans full width below logo/title header */}
+                <div className="relative z-10 flex-1">
+                  <p className="text-white/85 text-sm sm:text-base leading-relaxed">{brand.desc}</p>
                 </div>
               </div>
             </ScrollReveal>
